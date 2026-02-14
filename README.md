@@ -27,7 +27,7 @@
 Run this command in your terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/username/peanut/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/billiyagi/peanut/main/install.sh | bash
 ```
 
 _(Replace URL with your actual repo URL once hosted)_
