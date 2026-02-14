@@ -1,0 +1,184 @@
+{
+  "frameworks": [
+    {
+      "id": "nextjs",
+      "name": "Next.js (Latest)",
+      "scaffold": "npx create-next-app@latest {{name}} --ts --tailwind --eslint --app --src-dir",
+      "prerequisites": ["node", "npm"],
+      "recommendedLibraries": [
+        {
+          "name": "zod",
+          "description": "TypeScript-first schema validation",
+          "command": "npm install zod"
+        },
+        {
+          "name": "shadcn/ui",
+          "description": "Beautifully designed UI components",
+          "command": "npx shadcn-ui@latest init"
+        },
+        {
+          "name": "prisma",
+          "description": "Next-generation ORM",
+          "command": "npm install prisma @prisma/client"
+        },
+        {
+          "name": "next-auth",
+          "description": "Authentication for Next.js",
+          "command": "npm install next-auth"
+        },
+        {
+          "name": "zustand",
+          "description": "Small, fast state-management",
+          "command": "npm install zustand"
+        }
+      ]
+    },
+    {
+      "id": "laravel",
+      "name": "Laravel (Latest)",
+      "scaffold": "composer create-project laravel/laravel {{name}}",
+      "prerequisites": ["php", "composer"],
+      "recommendedLibraries": [
+        {
+          "name": "livewire",
+          "description": "Full-stack framework for Laravel",
+          "command": "composer require livewire/livewire"
+        },
+        {
+          "name": "sanctum",
+          "description": "API authentication",
+          "command": "php artisan vendor:publish --provider=\"Laravel\\Sanctum\\SanctumServiceProvider\""
+        },
+        {
+          "name": "laravel-debugbar",
+          "description": "Performance profiling",
+          "command": "composer require barryvdh/laravel-debugbar --dev"
+        }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI (Latest)",
+      "scaffold": "mkdir {{name}} && cd {{name}} && python3 -m venv venv",
+      "prerequisites": ["python3", "pip"],
+      "recommendedLibraries": [
+        {
+          "name": "fastapi",
+          "description": "Framework",
+          "command": "pip install fastapi uvicorn"
+        },
+        {
+          "name": "pydantic",
+          "description": "Data validation",
+          "command": "pip install pydantic"
+        },
+        {
+          "name": "sqlalchemy",
+          "description": "ORM",
+          "command": "pip install sqlalchemy"
+        },
+        {
+          "name": "alembic",
+          "description": "Database migrations",
+          "command": "pip install alembic"
+        }
+      ]
+    },
+    {
+      "id": "nuxt",
+      "name": "Nuxt (Latest)",
+      "scaffold": "npx nuxi@latest init {{name}}",
+      "prerequisites": ["node", "npm"],
+      "recommendedLibraries": [
+        {
+          "name": "pinia",
+          "description": "Intuitive store for Vue",
+          "command": "npm install pinia @pinia/nuxt"
+        },
+        {
+          "name": "tailwindcss",
+          "description": "CSS Framework",
+          "command": "npm install -D @nuxtjs/tailwindcss"
+        }
+      ]
+    },
+    {
+      "id": "sveltekit",
+      "name": "SvelteKit (Latest)",
+      "scaffold": "npx sv create {{name}}",
+      "prerequisites": ["node", "npm"],
+      "recommendedLibraries": [
+        {
+          "name": "bits-ui",
+          "description": "Headless UI for Svelte",
+          "command": "npm install bits-ui"
+        },
+        {
+          "name": "drizzle-orm",
+          "description": "TypeScript ORM",
+          "command": "npm install drizzle-orm"
+        }
+      ]
+    },
+    {
+      "id": "express",
+      "name": "Express.js (Latest)",
+      "scaffold": "mkdir {{name}} && cd {{name}} && npm init -y && npm install express",
+      "prerequisites": ["node", "npm"],
+      "recommendedLibraries": [
+        {
+          "name": "zod",
+          "description": "Validation",
+          "command": "npm install zod"
+        },
+        {
+          "name": "helmet",
+          "description": "Security headers",
+          "command": "npm install helmet"
+        },
+        {
+          "name": "cors",
+          "description": "CORS support",
+          "command": "npm install cors"
+        }
+      ]
+    }
+  ],
+  "aiTools": {
+    "cursor": {
+      "name": "Cursor",
+      "description": "Generates .cursorrules & .cursorignore",
+      "nestedRules": false
+    },
+    "windsurf": {
+      "name": "Windsurf",
+      "description": "Generates .windsurfrules",
+      "nestedRules": false
+    },
+    "claude": {
+      "name": "Claude Code",
+      "description": "Generates CLAUDE.md & CLAUDE.local.md",
+      "nestedRules": false
+    },
+    "copilot": {
+      "name": "GitHub Copilot",
+      "description": "Generates .github/copilot-instructions.md",
+      "nestedRules": true
+    },
+    "cline": {
+      "name": "Cline",
+      "description": "Generates .clinerules/ directory",
+      "nestedRules": true
+    },
+    "gemini": {
+      "name": "Gemini CLI",
+      "description": "Generates GEMINI.md & .gemini/settings.json",
+      "nestedRules": true
+    },
+    "antigravity": {
+      "name": "Antigravity",
+      "description": "Generates .gemini/SKILL.md & workflows",
+      "nestedRules": true
+    }
+  }
+}
