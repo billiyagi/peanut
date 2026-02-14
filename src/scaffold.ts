@@ -5,7 +5,10 @@ import color from "picocolors";
 export async function scaffoldProject(
   frameworkId: string,
   projectName: string,
-  installLibraries: boolean,
+  selectedLibraries: string[],
+  usageMode?: string,
+  databaseService?: string,
+  customFlags?: string,
 ): Promise<boolean> {
   const framework = getFramework(frameworkId);
   if (!framework) {
@@ -24,30 +27,65 @@ export async function scaffoldProject(
   }
 
   // 2. Prepare scaffold command
-  const scaffoldCmd = framework.scaffold.replace("{{name}}", projectName);
+  let scaffoldCmd = framework.scaffold.replace("{{name}}", projectName);
+
+  // Apply custom flags if provided by advanced user
+  if (customFlags) {
+    scaffoldCmd += ` ${customFlags}`;
+  } else if (framework.defaultScaffold) {
+    // Use default internal scaffold if no custom flags
+    scaffoldCmd = framework.defaultScaffold.replace("{{name}}", projectName);
+  }
 
   console.log(color.dim(`\nRunning: ${scaffoldCmd}`));
   const { success, error } = executeCommand(scaffoldCmd);
 
   if (!success) {
-    console.error(color.red(`Scaffolding failed: ${error}`));
+    console.error(color.red(`Project setup failed: ${error}`));
     return false;
   }
 
-  // 3. Install recommended libraries if requested
-  if (installLibraries && framework.recommendedLibraries.length > 0) {
-    console.log(color.cyan("\nInstalling recommended libraries..."));
-    const projectPath = `${process.cwd()}/${projectName}`;
+  const projectPath = `${process.cwd()}/${projectName}`;
 
-    for (const lib of framework.recommendedLibraries) {
-      console.log(color.dim(`Installing ${lib.name}...`));
-      const libResult = executeCommand(lib.command, projectPath);
-      if (!libResult.success) {
-        console.warn(
-          color.yellow(
-            `Warning: Failed to install ${lib.name}: ${libResult.error}`,
-          ),
-        );
+  // 3. Handle Database Service (Logging/Setup)
+  if (databaseService && databaseService !== "none") {
+    console.log(color.cyan(`\nSetting up ${databaseService} for database...`));
+    // Implementation for dynamic DB setup could go here.
+  }
+
+  // 4. Install selected libraries
+  if (selectedLibraries.length > 0) {
+    const allAvailableLibs = [];
+
+    if (framework.recommendedLibraries) {
+      allAvailableLibs.push(...framework.recommendedLibraries);
+    }
+
+    if (framework.fullstackLibraries) {
+      allAvailableLibs.push(...framework.fullstackLibraries);
+    }
+
+    if (framework.frontendLibraries) {
+      allAvailableLibs.push(...framework.frontendLibraries);
+    }
+
+    const libsToInstall = allAvailableLibs.filter((lib) =>
+      selectedLibraries.includes(lib.name),
+    );
+
+    if (libsToInstall.length > 0) {
+      console.log(color.cyan("\nInstalling selected libraries..."));
+
+      for (const lib of libsToInstall) {
+        console.log(color.dim(`Installing ${lib.name}...`));
+        const libResult = executeCommand(lib.command, projectPath);
+        if (!libResult.success) {
+          console.warn(
+            color.yellow(
+              `Warning: Failed to install ${lib.name}: ${libResult.error}`,
+            ),
+          );
+        }
       }
     }
   }

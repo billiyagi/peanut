@@ -1,7 +1,10 @@
 import { execSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import color from "picocolors";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * Check if a command is available in the system
@@ -38,8 +41,14 @@ export function executeCommand(
 }
 
 /**
- * Get current package version (mocked for now, will read from pkg.json)
+ * Get current package version from package.json
  */
 export function getVersion(): string {
-  return "1.1.0";
+  try {
+    const pkgPath = path.resolve(__dirname, "../package.json");
+    const pkg = JSON.parse(readFileSync(pkgPath, "utf-8"));
+    return pkg.version;
+  } catch (e) {
+    return "0.0.1";
+  }
 }

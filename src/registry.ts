@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Registry, Framework, AITool } from "./types.js";
+import type { Registry, Framework, AITool, DatabaseService } from "./types.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -30,4 +30,12 @@ export function getAITools() {
 
 export function getAITool(id: AITool) {
   return getRegistry().aiTools[id];
+}
+
+export function getDatabaseServices() {
+  return getRegistry().databaseServices || [];
+}
+
+export function getDatabaseService(id: string) {
+  return getDatabaseServices().find((ds: DatabaseService) => ds.id === id);
 }

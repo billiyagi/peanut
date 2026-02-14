@@ -13,11 +13,15 @@ const program = new Command();
 program
   .name("peanut")
   .description("The AI-First Project Bootstrapper 🥜")
-  .version(getVersion())
+  .version(
+    `${color.bgYellow(color.black(" PEANUT STARTER "))} ${color.yellow(`v${getVersion()}`)}`,
+    "-v, --version",
+  )
   .action(() => {
     // Default action if no command is provided
     console.log(`
 ${color.bgYellow(color.black(" PEANUT STARTER "))} ${color.dim(`v${getVersion()}`)}
+${color.dim("The AI-First Project Bootstrapper 🥜")}
 
 ${color.bold("Usage:")}
   ${color.cyan("peanut create")}   Start the interactive project wizard
@@ -46,7 +50,10 @@ program
       const scaffoldSuccess = await scaffoldProject(
         config.frameworkId,
         config.name,
-        config.installLibraries,
+        config.selectedLibraries,
+        config.usageMode,
+        config.databaseService,
+        config.customScaffoldFlags,
       );
 
       if (!scaffoldSuccess) {

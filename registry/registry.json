@@ -2,146 +2,297 @@
   "frameworks": [
     {
       "id": "nextjs",
-      "name": "Next.js (Latest)",
+      "name": "Next.js (App Router)",
+      "type": "fullstack",
       "scaffold": "npx create-next-app@latest {{name}} --ts --tailwind --eslint --app --src-dir",
+      "defaultScaffold": "npx create-next-app@latest {{name}} --ts --tailwind --eslint --app --src-dir --no-import-alias --no-shadcn",
+      "recommendedSetup": {
+        "libraries": [
+          "prisma",
+          "next-auth",
+          "zod",
+          "shadcn/ui",
+          "lucide-react"
+        ],
+        "databaseService": "supabase"
+      },
       "prerequisites": ["node", "npm"],
-      "recommendedLibraries": [
-        {
-          "name": "zod",
-          "description": "TypeScript-first schema validation",
-          "command": "npm install zod"
-        },
-        {
-          "name": "shadcn/ui",
-          "description": "Beautifully designed UI components",
-          "command": "npx shadcn-ui@latest init"
-        },
+      "fullstackLibraries": [
         {
           "name": "prisma",
           "description": "Next-generation ORM",
+          "category": "orm",
           "command": "npm install prisma @prisma/client"
         },
         {
+          "name": "drizzle",
+          "description": "TypeScript-first ORM",
+          "category": "orm",
+          "command": "npm install drizzle-orm @libsql/client && npm install -D drizzle-kit"
+        },
+        {
           "name": "next-auth",
-          "description": "Authentication for Next.js",
+          "description": "Standard Authentication",
+          "category": "auth",
           "command": "npm install next-auth"
         },
         {
+          "name": "clerk",
+          "description": "Premium Auth Service",
+          "category": "auth",
+          "command": "npm install @clerk/nextjs"
+        },
+        {
+          "name": "authjs",
+          "description": "Auth.js (formerly NextAuth)",
+          "category": "auth",
+          "command": "npm install next-auth@beta"
+        },
+        {
+          "name": "better-auth",
+          "description": "Better Auth (Edge-ready)",
+          "category": "auth",
+          "command": "npm install better-auth"
+        },
+        {
+          "name": "zod",
+          "description": "Schema validation",
+          "category": "validation",
+          "command": "npm install zod"
+        }
+      ],
+      "frontendLibraries": [
+        {
+          "name": "shadcn/ui",
+          "description": "UI components (shadcn)",
+          "category": "ui",
+          "command": "npx shadcn-ui@latest init"
+        },
+        {
+          "name": "lucide-react",
+          "description": "Icon library",
+          "category": "ui",
+          "command": "npm install lucide-react"
+        },
+        {
           "name": "zustand",
-          "description": "Small, fast state-management",
+          "description": "State management",
+          "category": "state",
           "command": "npm install zustand"
-        }
-      ]
-    },
-    {
-      "id": "laravel",
-      "name": "Laravel (Latest)",
-      "scaffold": "composer create-project laravel/laravel {{name}}",
-      "prerequisites": ["php", "composer"],
-      "recommendedLibraries": [
-        {
-          "name": "livewire",
-          "description": "Full-stack framework for Laravel",
-          "command": "composer require livewire/livewire"
         },
         {
-          "name": "sanctum",
-          "description": "API authentication",
-          "command": "php artisan vendor:publish --provider=\"Laravel\\Sanctum\\SanctumServiceProvider\""
-        },
-        {
-          "name": "laravel-debugbar",
-          "description": "Performance profiling",
-          "command": "composer require barryvdh/laravel-debugbar --dev"
-        }
-      ]
-    },
-    {
-      "id": "fastapi",
-      "name": "FastAPI (Latest)",
-      "scaffold": "mkdir {{name}} && cd {{name}} && python3 -m venv venv",
-      "prerequisites": ["python3", "pip"],
-      "recommendedLibraries": [
-        {
-          "name": "fastapi",
-          "description": "Framework",
-          "command": "pip install fastapi uvicorn"
-        },
-        {
-          "name": "pydantic",
-          "description": "Data validation",
-          "command": "pip install pydantic"
-        },
-        {
-          "name": "sqlalchemy",
-          "description": "ORM",
-          "command": "pip install sqlalchemy"
-        },
-        {
-          "name": "alembic",
-          "description": "Database migrations",
-          "command": "pip install alembic"
+          "name": "framer-motion",
+          "description": "Animations",
+          "category": "animation",
+          "command": "npm install framer-motion"
         }
       ]
     },
     {
       "id": "nuxt",
-      "name": "Nuxt (Latest)",
+      "name": "Nuxt (Vue 3)",
+      "type": "fullstack",
       "scaffold": "npx nuxi@latest init {{name}}",
+      "recommendedSetup": {
+        "libraries": ["prisma", "nuxt-auth", "tailwindcss", "shadcn-vue"],
+        "databaseService": "supabase"
+      },
       "prerequisites": ["node", "npm"],
-      "recommendedLibraries": [
+      "fullstackLibraries": [
+        {
+          "name": "prisma",
+          "description": "PostgreSQL/MySQL ORM",
+          "category": "orm",
+          "command": "npm install prisma @prisma/client"
+        },
+        {
+          "name": "nuxt-auth",
+          "description": "Sidebase Auth",
+          "category": "auth",
+          "command": "npm install @sidebase/nuxt-auth"
+        }
+      ],
+      "frontendLibraries": [
+        {
+          "name": "tailwindcss",
+          "description": "Styling",
+          "category": "styling",
+          "command": "npm install -D @nuxtjs/tailwindcss"
+        },
         {
           "name": "pinia",
-          "description": "Intuitive store for Vue",
+          "description": "State Management",
+          "category": "state",
           "command": "npm install pinia @pinia/nuxt"
         },
         {
+          "name": "shadcn-vue",
+          "description": "UI components",
+          "category": "ui",
+          "command": "npx shadcn-vue@latest init"
+        }
+      ]
+    },
+    {
+      "id": "remix",
+      "name": "Remix (React)",
+      "type": "fullstack",
+      "scaffold": "npx create-remix@latest {{name}}",
+      "recommendedSetup": {
+        "libraries": ["prisma", "tailwindcss"],
+        "databaseService": "supabase"
+      },
+      "prerequisites": ["node", "npm"],
+      "fullstackLibraries": [
+        {
+          "name": "prisma",
+          "description": "ORM",
+          "category": "orm",
+          "command": "npm install prisma @prisma/client"
+        }
+      ],
+      "frontendLibraries": [
+        {
           "name": "tailwindcss",
-          "description": "CSS Framework",
-          "command": "npm install -D @nuxtjs/tailwindcss"
+          "description": "Styling",
+          "category": "styling",
+          "command": "npm install -D tailwindcss"
         }
       ]
     },
     {
       "id": "sveltekit",
-      "name": "SvelteKit (Latest)",
+      "name": "SvelteKit",
+      "type": "fullstack",
       "scaffold": "npx sv create {{name}}",
+      "recommendedSetup": {
+        "libraries": ["drizzle", "bits-ui"],
+        "databaseService": "neon"
+      },
       "prerequisites": ["node", "npm"],
-      "recommendedLibraries": [
+      "fullstackLibraries": [
         {
-          "name": "bits-ui",
-          "description": "Headless UI for Svelte",
-          "command": "npm install bits-ui"
+          "name": "drizzle",
+          "description": "ORM",
+          "category": "orm",
+          "command": "npm install drizzle-orm"
         },
         {
-          "name": "drizzle-orm",
-          "description": "TypeScript ORM",
-          "command": "npm install drizzle-orm"
+          "name": "better-auth",
+          "description": "Better Auth",
+          "category": "auth",
+          "command": "npm install better-auth"
+        }
+      ],
+      "frontendLibraries": [
+        {
+          "name": "bits-ui",
+          "description": "Headless UI",
+          "category": "ui",
+          "command": "npm install bits-ui"
         }
       ]
     },
     {
-      "id": "express",
-      "name": "Express.js (Latest)",
-      "scaffold": "mkdir {{name}} && cd {{name}} && npm init -y && npm install express",
+      "id": "astro",
+      "name": "Astro",
+      "type": "frontend",
+      "scaffold": "npm create astro@latest {{name}} -- --no-install --no-git --typescript strict",
       "prerequisites": ["node", "npm"],
       "recommendedLibraries": [
         {
-          "name": "zod",
-          "description": "Validation",
-          "command": "npm install zod"
+          "name": "tailwind",
+          "description": "Styling",
+          "category": "styling",
+          "command": "npx astro add tailwind"
         },
         {
-          "name": "helmet",
-          "description": "Security headers",
-          "command": "npm install helmet"
-        },
-        {
-          "name": "cors",
-          "description": "CORS support",
-          "command": "npm install cors"
+          "name": "react",
+          "description": "Framework Integration",
+          "category": "other",
+          "command": "npx astro add react"
         }
       ]
+    },
+    {
+      "id": "vite-react",
+      "name": "Vite + React",
+      "type": "frontend",
+      "scaffold": "npm create vite@latest {{name}} -- --template react-ts",
+      "prerequisites": ["node", "npm"],
+      "recommendedLibraries": [
+        {
+          "name": "tailwindcss",
+          "description": "Styling",
+          "category": "styling",
+          "command": "npm install -D tailwindcss postcss autoprefixer && npx tailwindcss init -p"
+        },
+        {
+          "name": "zustand",
+          "description": "State Management",
+          "category": "state",
+          "command": "npm install zustand"
+        },
+        {
+          "name": "tanstack-query",
+          "description": "Data Fetching",
+          "category": "fetching",
+          "command": "npm install @tanstack/react-query"
+        }
+      ]
+    },
+    {
+      "id": "vite-vue",
+      "name": "Vite + Vue",
+      "type": "frontend",
+      "scaffold": "npm create vite@latest {{name}} -- --template vue-ts",
+      "prerequisites": ["node", "npm"],
+      "recommendedLibraries": [
+        {
+          "name": "tailwindcss",
+          "description": "Styling",
+          "category": "styling",
+          "command": "npm install -D tailwindcss postcss autoprefixer && npx tailwindcss init -p"
+        },
+        {
+          "name": "pinia",
+          "description": "State Management",
+          "category": "state",
+          "command": "npm install pinia"
+        }
+      ]
+    }
+  ],
+  "databaseServices": [
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "description": "PostgreSQL, Auth, Storage, & Realtime (SQL)"
+    },
+    {
+      "id": "neon",
+      "name": "Neon",
+      "description": "Serverless PostgreSQL (SQL)"
+    },
+    {
+      "id": "planetscale",
+      "name": "PlanetScale",
+      "description": "Scaleable MySQL (SQL)"
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase",
+      "description": "NoSQL Database, Auth, & Hosting"
+    },
+    {
+      "id": "appwrite",
+      "name": "Appwrite",
+      "description": "Open-source Backend-as-a-Service"
+    },
+    {
+      "id": "pocketbase",
+      "name": "PocketBase",
+      "description": "Lightweight Go-based BaaS"
     }
   ],
   "aiTools": {

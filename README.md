@@ -60,4 +60,4 @@ All configuration and best practices are stored in the `registry/` folder. You c
 
 ---
 
-Made with 🥜 by Antigravity.
+Made with 🥜 by Febry Billiyagi.
