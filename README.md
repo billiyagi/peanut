@@ -1,6 +1,6 @@
-# 🥜 PeanutStarter: The AI-First Project Bootstrapper
+# 🥜 Peanut: The AI-First Starter Project Bootstrapper
 
-**PeanutStarter** is your intelligent entry point for starting new projects. Instead of building a custom framework, it acts as a **smart wrapper** around official installers (like `npx create-next-app` or `composer create-project`), injecting native AI "intelligence" and recommended library stacks immediately after creation.
+**Peanut** is your intelligent entry point for starting new projects. Instead of building a custom framework, it acts as a **smart wrapper** around official installers (like `npx create-next-app` or `composer create-project`), injecting native AI "intelligence" and recommended library stacks immediately after creation.
 
 ## ✨ Features
 
