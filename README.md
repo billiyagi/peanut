@@ -22,7 +22,7 @@
 
 ## 🚀 Getting Started
 
-### Quick Install
+### macOS & Linux (curl)
 
 Run this command in your terminal:
 
@@ -30,7 +30,21 @@ Run this command in your terminal:
 curl -fsSL https://raw.githubusercontent.com/billiyagi/peanut/main/install.sh | bash
 ```
 
-_(Replace URL with your actual repo URL once hosted)_
+### Windows (PowerShell)
+
+Run this in PowerShell as Administrator:
+
+```powershell
+iwr https://raw.githubusercontent.com/billiyagi/peanut/main/install.ps1 -useb | iex
+```
+
+### Cross-platform (npm)
+
+If you have Node.js installed, the easiest way is:
+
+```bash
+npm install -g peanutstarter
+```
 
 ### Manual Installation (Dev)
 

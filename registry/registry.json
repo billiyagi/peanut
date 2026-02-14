@@ -298,7 +298,7 @@
   "aiTools": {
     "cursor": {
       "name": "Cursor",
-      "description": "Generates .cursorrules & .cursorignore",
+      "description": "Generates .cursor/skills/ & .cursorrules & .cursorignore",
       "nestedRules": false
     },
     "windsurf": {
@@ -328,7 +328,7 @@
     },
     "antigravity": {
       "name": "Antigravity",
-      "description": "Generates .gemini/SKILL.md & workflows",
+      "description": "Generates .cursor/skills/ & workflows",
       "nestedRules": true
     }
   }

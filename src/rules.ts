@@ -7,6 +7,28 @@ import type { AITool } from "./types.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// Mapping of tool to filename/path
+export const rulesMap: Record<AITool, string[]> = {
+  cursor: [
+    ".cursor/skills/project-guidelines/SKILL.md",
+    ".cursorrules",
+    ".cursorignore",
+  ],
+  windsurf: [".windsurfrules"],
+  claude: ["CLAUDE.md", "CLAUDE.local.md"],
+  copilot: [".github/copilot-instructions.md"],
+  cline: [
+    ".clinerules/01-project-guidelines.md",
+    ".clinerules/02-tech-stack.md",
+  ],
+  gemini: ["GEMINI.md", ".gemini/settings.json"],
+  antigravity: [
+    "GEMINI.md",
+    ".cursor/skills/project-guidelines/SKILL.md",
+    ".agent/workflows/development.md",
+  ],
+};
+
 export async function injectRules(
   aiTool: AITool,
   frameworkId: string,
@@ -17,24 +39,6 @@ export async function injectRules(
     __dirname,
     `../registry/rules/${frameworkId}`,
   );
-
-  // Mapping of tool to filename/path
-  const rulesMap: Record<AITool, string[]> = {
-    cursor: [".cursorrules", ".cursorignore"],
-    windsurf: [".windsurfrules"],
-    claude: ["CLAUDE.md", "CLAUDE.local.md"],
-    copilot: [".github/copilot-instructions.md"],
-    cline: [
-      ".clinerules/01-project-guidelines.md",
-      ".clinerules/02-tech-stack.md",
-    ],
-    gemini: ["GEMINI.md", ".gemini/settings.json"],
-    antigravity: [
-      "GEMINI.md",
-      ".gemini/SKILL.md",
-      ".agent/workflows/development.md",
-    ],
-  };
 
   const filesToInject = rulesMap[aiTool];
   if (!filesToInject) return false;

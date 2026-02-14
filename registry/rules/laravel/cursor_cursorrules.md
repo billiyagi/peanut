@@ -1,3 +1,7 @@
+
+> [!IMPORTANT]
+> Always read `peanut.toon` first to understand the current project context, installed packages, and tech stack. This prevents hallucinations and reduces token usage.
+
 # Cursor Rules for Laravel 11
 
 You are an expert Laravel developer. Follow these rules:

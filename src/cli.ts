@@ -11,6 +11,7 @@ import {
 } from "@clack/prompts";
 import color from "picocolors";
 import { getFrameworks, getAITools, getDatabaseServices } from "./registry.js";
+import { rulesMap } from "./rules.js";
 import { getVersion } from "./utils.js";
 import type {
   AITool,
@@ -254,6 +255,10 @@ export async function runPrompts(): Promise<ProjectConfig | null> {
     console.log(
       `${color.bold("Libraries:")} ${finalConfig.selectedLibraries.join(", ")}`,
     );
+  }
+  const rules = rulesMap[finalConfig.aiTool] || [];
+  if (rules.length > 0) {
+    console.log(`${color.bold("AI Rules:")} ${color.dim(rules.join(", "))}`);
   }
   console.log(`${color.dim("----------------")}\n`);
 

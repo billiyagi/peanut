@@ -11,7 +11,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
  */
 export function checkPrerequisite(cmd: string): boolean {
   try {
-    execSync(`command -v ${cmd} > /dev/null 2>&1`);
+    const isWindows = process.platform === "win32";
+    const checkCmd = isWindows ? `where ${cmd}` : `command -v ${cmd}`;
+    execSync(`${checkCmd} > ${isWindows ? "NUL" : "/dev/null"} 2>&1`);
     return true;
   } catch (e) {
     return false;

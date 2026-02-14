@@ -1,6 +1,7 @@
 import { executeCommand, checkPrerequisite } from "./utils.js";
 import { getFramework } from "./registry.js";
 import color from "picocolors";
+import path from "node:path";
 
 export async function scaffoldProject(
   frameworkId: string,
@@ -9,6 +10,8 @@ export async function scaffoldProject(
   usageMode?: string,
   databaseService?: string,
   customFlags?: string,
+  aiTool?: string,
+  rules?: string[],
 ): Promise<boolean> {
   const framework = getFramework(frameworkId);
   if (!framework) {
@@ -45,7 +48,7 @@ export async function scaffoldProject(
     return false;
   }
 
-  const projectPath = `${process.cwd()}/${projectName}`;
+  const projectPath = path.join(process.cwd(), projectName);
 
   // 3. Handle Database Service (Logging/Setup)
   if (databaseService && databaseService !== "none") {
@@ -88,6 +91,35 @@ export async function scaffoldProject(
         }
       }
     }
+  }
+
+  // 5. Generate TOON manifest for AI context
+  console.log(color.cyan("\nGenerating AI context manifest (TOON)..."));
+  const toonContent = [
+    `Project: ${projectName}`,
+    `Framework: ${frameworkId}`,
+    usageMode ? `Usage: ${usageMode}` : "",
+    databaseService && databaseService !== "none"
+      ? `Database: ${databaseService}`
+      : "",
+    aiTool ? `AI Tool: ${aiTool}` : "",
+    rules && rules.length > 0
+      ? `Rules:\n${rules.map((r) => `- ${r}`).join("\n")}`
+      : "",
+    "Packages:",
+    ...selectedLibraries.map((lib) => `- ${lib}`),
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  try {
+    const fs = (await import("fs-extra")).default;
+    fs.writeFileSync(path.join(projectPath, "peanut.toon"), toonContent);
+    console.log(color.dim("- Created peanut.toon"));
+  } catch (err: any) {
+    console.warn(
+      color.yellow(`Warning: Failed to create peanut.toon: ${err.message}`),
+    );
   }
 
   return true;

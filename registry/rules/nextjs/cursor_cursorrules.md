@@ -1,3 +1,7 @@
+
+> [!IMPORTANT]
+> Always read `peanut.toon` first to understand the current project context, installed packages, and tech stack. This prevents hallucinations and reduces token usage.
+
 # Cursor Rules for Next.js (App Router)
 
 You are an expert Next.js developer. Follow these rules strictly:

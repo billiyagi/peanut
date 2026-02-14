@@ -4,7 +4,7 @@ import { intro, outro, spinner, note } from "@clack/prompts";
 import color from "picocolors";
 import { runPrompts } from "./cli.js";
 import { scaffoldProject } from "./scaffold.js";
-import { injectRules } from "./rules.js";
+import { injectRules, rulesMap } from "./rules.js";
 import { selfUpdate } from "./update.js"; // Import selfUpdate
 import { getVersion } from "./utils.js";
 
@@ -27,6 +27,11 @@ ${color.bold("Usage:")}
   ${color.cyan("peanut create")}   Start the interactive project wizard
   ${color.cyan("peanut update")}   Update PeanutStarter to the latest version
   ${color.cyan("peanut --help")}   Show this help message
+
+${color.bold("Info:")}
+  ${color.dim("License:")}  MIT
+  ${color.dim("Issues:")}   ${color.blue("https://github.com/billiyagi/peanut/issues")}
+  ${color.dim("Contribute:")} ${color.blue("https://github.com/billiyagi/peanut/pulls")}
 
 ${color.dim("Run 'peanut create' to start planting seeds for your AI-ready project! 🌱")}
 `);
@@ -54,6 +59,8 @@ program
         config.usageMode,
         config.databaseService,
         config.customScaffoldFlags,
+        config.aiTool,
+        rulesMap[config.aiTool],
       );
 
       if (!scaffoldSuccess) {

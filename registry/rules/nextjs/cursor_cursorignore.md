@@ -1,0 +1,9 @@
+.local
+.next
+out
+build
+node_modules
+.env*
+.vercel
+*.log
+.DS_Store
